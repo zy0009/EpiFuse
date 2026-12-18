@@ -1,0 +1,347 @@
+{
+  "base_dir": ".",
+  "data_dir": "datasets/asep",
+  "results_dir": "outputs",
+  "try_gpu": true,
+  "logging_method": "none",
+  "keep_interim_ckpts": true,
+  "num_threads": 3,
+  "seed": 42,
+  "gpu_id": 0,
+  "resume": false,
+  "run_id": null,
+  "mode": {
+    "mode": "val",
+    "data_path": "datasets/asep/graphs.pt",
+    "test_subset_path": "datasets/asep/test_subset.pt",
+    "use_test_subset": false,
+    "split_type": "random",
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "random_seed": 42,
+    "num_epochs": 50,
+    "batch_size": 4,
+    "accumulation_steps": 4,
+    "validation_frequency": 5,
+    "early_stopping_patience": 15,
+    "monitor_gradients": false,
+    "monitor_weights": false,
+    "log_predictions": false,
+    "clear_cache_frequency": 10,
+    "compute_detailed_metrics": true,
+    "save_predictions": false
+  },
+  "hparams": {
+    "train": {
+      "batch_size": 8,
+      "num_epochs": 130,
+      "learning_rate": 0.00011710723559620578,
+      "weight_decay": 1.721182136743207e-05,
+      "kfolds": 2,
+      "grad_clip": 1.0,
+      "use_scheduler": true,
+      "scheduler": "reduce_lr_on_plateau",
+      "regularization": {
+        "l2_lambda": 0.0001,
+        "label_smoothing": 0.1,
+        "use_l2_reg": false
+      }
+    },
+    "pretrain": {
+      "num_epochs": 5,
+      "lr": 5e-05
+    },
+    "model": {
+      "edge_cutoff": 10.0,
+      "interaction_cutoff": 8.0
+    }
+  },
+  "model": {
+    "name": "epifuse_relation_routing_attention",
+    "enable_pretraining": false,
+    "ag_encoder": {
+      "atommp_enabled": true,
+      "edgemp_enabled": true,
+      "resmp_enabled": true,
+      "atom_mp_type": "egnn",
+      "edgemp_type": "egnn",
+      "resmp_type": "egnn",
+      "atom_in_nf": 28,
+      "atom_hidden_nf": 64,
+      "atom_out_nf": 32,
+      "atom_layers": 3,
+      "atom2res_inj": "ca_only",
+      "edge_input_dim": 100,
+      "edge_hidden_dims": [
+        64,
+        64
+      ],
+      "edge_layers": 3,
+      "feature_fusion_type": "concat",
+      "residue_dim": 105,
+      "residue_hidden_dim": 128,
+      "residue_layers": 4,
+      "num_relations": 4,
+      "plm_in_dim": 480,
+      "plm_dim": 128
+    },
+    "ab_encoder": {
+      "atommp_enabled": true,
+      "edgemp_enabled": true,
+      "resmp_enabled": true,
+      "atom_mp_type": "egnn",
+      "edgemp_type": "egnn",
+      "resmp_type": "egnn",
+      "atom_in_nf": 28,
+      "atom_hidden_nf": 64,
+      "atom_out_nf": 32,
+      "atom_layers": 3,
+      "atom2res_inj": "ca_only",
+      "edge_input_dim": 100,
+      "edge_hidden_dims": [
+        64,
+        64
+      ],
+      "edge_layers": 3,
+      "feature_fusion_type": "concat",
+      "residue_dim": 105,
+      "residue_hidden_dim": 128,
+      "residue_layers": 4,
+      "num_relations": 4,
+      "plm_in_dim": 512,
+      "plm_dim": 128
+    },
+    "geo_dim": 105,
+    "activation": "silu",
+    "epiformer": {
+      "ag_resmp_type": "egnn",
+      "ab_resmp_type": "egnn",
+      "geo_dim": 105,
+      "residue_dim": 128,
+      "residue_hidden_dim": 128,
+      "residue_layers": 5,
+      "edge_dim": 100,
+      "num_relations": 4,
+      "plm_dim": 128,
+      "ag_plm_in_dim": 1280,
+      "ab_plm_in_dim": 512,
+      "n_heads": 8,
+      "attention_dropout": 0.1,
+      "ffn_expansion_factor": 4,
+      "use_pair_repr": false,
+      "pair_dim": 64,
+      "ab_feature_fusion_type": "gated",
+      "ag_feature_fusion_type": "concat",
+      "use_plm": false,
+      "update_coords": false,
+      "cross_attn_mode": "bidirectional",
+      "use_adaptive_interaction_gates": true,
+      "feature_mask": "none",
+      "gate_hidden_dim": 128,
+      "gate_initial_value": 0.05,
+      "surface_patch": {
+        "enabled": false,
+        "interleave_mode": "interleaved",
+        "check_finite": true,
+        "binder_residual_scale": 0.1,
+        "surface_residual_scale": 0.1,
+        "max_nonfinite_skips_per_epoch": 3,
+        "diagnose_nonfinite_gradients": true,
+        "dim": 128,
+        "n_heads": 8,
+        "num_layers": 2,
+        "point_neighbors": 12,
+        "patch_neighbors": 25,
+        "interpolation_neighbors": 3,
+        "downsample_ratio": 0.1,
+        "min_patches": 4,
+        "max_patches": 64,
+        "num_rbf": 16,
+        "max_distance": 32.0,
+        "dropout": 0.1,
+        "use_chemical_features": true,
+        "use_binder_attention": true,
+        "interleave_after_layer": 2,
+        "coverage_radius": 12.0,
+        "gate_hidden_dim": 128,
+        "use_adaptive_gates": true,
+        "use_surface_mask": true
+      },
+      "surfbind_features": {
+        "dim": 32,
+        "residual_scale": 0.1
+      },
+      "activation": "silu",
+      "dropout": 0.05,
+      "use_layer_norm": true,
+      "use_gradient_checkpointing": false,
+      "checkpoint_segments": 2
+    },
+    "decoder": {
+      "type": "cross_attention",
+      "sampling_strat": "learned_logsumexp",
+      "d_model": 128,
+      "n_heads": 8,
+      "decoder_layers": 3,
+      "d_ff": 128,
+      "d_k": 64,
+      "num_rbf": 16,
+      "predict_distances": true,
+      "contact_consistency": {
+        "mode": "ab",
+        "alpha": 0.2,
+        "radius": 8.0,
+        "neighbors": 6
+      }
+    },
+    "dropout": 0.1,
+    "use_layer_norm": true,
+    "dropout_rates": {
+      "atom_mp": 0.2,
+      "edge_mp": 0.2,
+      "res_mp": 0.1,
+      "decoder": 0.15,
+      "projections": 0.1
+    },
+    "epi_threshold": 0.3,
+    "para_threshold": 0.3,
+    "threshold_calibration": {
+      "enabled": true,
+      "objective": "mcc",
+      "bins": 1001
+    },
+    "threshold": 0.5,
+    "use_gradient_checkpointing": false,
+    "checkpoint_segments": 2,
+    "hybrid_n_heads": 8,
+    "hybrid_attention_dropout": 0.1,
+    "hybrid_cross_attn_weight": 0.1
+  },
+  "loss": {
+    "node_prediction": {
+      "enabled": true,
+      "name": "bce",
+      "weight": 0.14290586700768587,
+      "task": "epi_only",
+      "bce_weight": 9.161617641136282,
+      "dice_weight": 1.8251606497466577,
+      "smoothness_weight": 0.01,
+      "consistency_weight": 0.1,
+      "dice_enabled": true,
+      "count_regularizer_enabled": true,
+      "smoothness_enabled": false,
+      "edge_node_consistency_enabled": false,
+      "epi_alpha": 0.25,
+      "para_alpha": 0.25,
+      "gamma": 1.0,
+      "epi_pos_weight": 30.0,
+      "para_pos_weight": 3
+    },
+    "edge_prediction": {
+      "enabled": true,
+      "name": "binary_cross_entropy",
+      "weight": 1,
+      "pos_weight": 44.113634735992,
+      "threshold": 0.3,
+      "calibrate_threshold": false,
+      "threshold_objective": "f1",
+      "threshold_bins": 1001
+    },
+    "surface_patch": {
+      "enabled": false,
+      "weight": 0.2,
+      "residue_weight": 1.0,
+      "patch_weight": 0.5,
+      "residue_pos_weight": 15.0,
+      "probability_eps": 1e-06
+    },
+    "contrastive": {
+      "enabled": false,
+      "name": "infonce",
+      "temperature": 0.7,
+      "intra_weight": 0.1,
+      "inter_weight": 0.1,
+      "weight": 1
+    },
+    "gwnce": {
+      "cut_rate": 0.5,
+      "cut_way": 2,
+      "weight": 0.1
+    },
+    "focal": {
+      "gamma": 1.0,
+      "alpha": 0.25,
+      "max_gamma": 2.5,
+      "step_size": 0.02
+    },
+    "class_balance": {
+      "beta": 0.9999
+    },
+    "label_smoothing": 0.1,
+    "multi_task": true,
+    "regularization": {
+      "weight": 0.001,
+      "type": "l2"
+    },
+    "count_regularizer": {
+      "enabled": true,
+      "per_graph_matching": true,
+      "epitope_weight": 0.6374538985406609,
+      "paratope_weight": 0.1,
+      "normalize_by_graph_size": false,
+      "dataset_prior": false,
+      "epitope_prior_mean": 14.6,
+      "prior_weight": 0.05,
+      "anneal_epochs": 10
+    },
+    "edge_count_regularizer": {
+      "enabled": false,
+      "weight": 0.1
+    },
+    "auxiliary_distance": {
+      "enabled": true,
+      "weight": 0.1582166603718293,
+      "distance_weighting": true,
+      "class_balancing": true,
+      "max_distance": 32
+    },
+    "force": {
+      "enabled": false
+    },
+    "walle": {
+      "enabled": false,
+      "edge_cutoff": 2.5
+    }
+  },
+  "callbacks": {
+    "early_stopping": {
+      "patience": 10,
+      "min_delta": 0.0001,
+      "monitor": "epitope_auprc",
+      "mode": "max"
+    },
+    "model_checkpoint": {
+      "dirpath": "outputs/checkpoints",
+      "filename": "model-{epoch:02d}-{monitor_value:.4f}",
+      "monitor": "epitope_auprc",
+      "mode": "max",
+      "save_top_k": 1
+    },
+    "checkpoint_interval": 5
+  },
+  "dataset": {
+    "tensor": "graphs.pt",
+    "data_path": "datasets/asep/graphs.pt",
+    "graph_type": "raad-plm",
+    "graph_num_relations": 4,
+    "plm_type": "prepared_graphs",
+    "split": {
+      "method": "epitope_group",
+      "seed": 42,
+      "split_dict_path": "datasets/asep/splits.pt",
+      "pdb_ids_path": "datasets/asep/complex_ids.txt"
+    },
+    "prepared_graphs": "graphs.pt"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "verified_on": "2026-12-17",
+  "device": "cpu",
+  "model_compatibility": {
+    "ratio": {
+      "initial_state_sha256": "23cf2143f1c0b1a7f0e299bdc055d2d6e46faba878efb6bb73a8fdc75ab42d7e",
+      "strict_checkpoint_load": true,
+      "parameters": 7980412,
+      "identical_probabilities_and_logits": true
+    },
+    "group": {
+      "initial_state_sha256": "561c343aa4e1b085e9e41341a759ca6ff8591740ed7f41d52e20d9b7218b625f",
+      "strict_checkpoint_load": true,
+      "parameters": 8178812,
+      "identical_probabilities_and_logits": true
+    }
+  },
+  "synthetic_forward_backward_checks": [
+    {
+      "split": "ratio",
+      "variant": "full",
+      "parameters": 7980412,
+      "loss": 24.855642318725586,
+      "passed": true
+    },
+    {
+      "split": "ratio",
+      "variant": "wo-routing",
+      "parameters": 7964012,
+      "loss": 24.855642318725586,
+      "passed": true
+    },
+    {
+      "split": "ratio",
+      "variant": "wo-consistency",
+      "parameters": 7980412,
+      "loss": 24.391719818115234,
+      "passed": true
+    },
+    {
+      "split": "ratio",
+      "variant": "wo-logsumexp",
+      "parameters": 7980411,
+      "loss": 20.549402236938477,
+      "passed": true
+    },
+    {
+      "split": "ratio",
+      "variant": "wo-encoder-attention",
+      "parameters": 7980412,
+      "loss": 24.034482955932617,
+      "passed": true
+    },
+    {
+      "split": "ratio",
+      "variant": "wo-decoder-attention",
+      "parameters": 7717756,
+      "loss": 26.36369514465332,
+      "passed": true
+    },
+    {
+      "split": "ratio",
+      "variant": "wo-egnn",
+      "parameters": 3901132,
+      "loss": 22.583362579345703,
+      "passed": true
+    },
+    {
+      "split": "ratio",
+      "variant": "node-head",
+      "parameters": 7534325,
+      "loss": 25.209299087524414,
+      "passed": true
+    },
+    {
+      "split": "ratio",
+      "variant": "antigen-only",
+      "parameters": 3069665,
+      "loss": 16.55278968811035,
+      "passed": true
+    },
+    {
+      "split": "group",
+      "variant": "full",
+      "parameters": 8178812,
+      "loss": 16.228038787841797,
+      "passed": true
+    },
+    {
+      "split": "group",
+      "variant": "wo-routing",
+      "parameters": 8162412,
+      "loss": 16.228038787841797,
+      "passed": true
+    },
+    {
+      "split": "group",
+      "variant": "wo-consistency",
+      "parameters": 8178812,
+      "loss": 16.021780014038086,
+      "passed": true
+    },
+    {
+      "split": "group",
+      "variant": "wo-logsumexp",
+      "parameters": 8178811,
+      "loss": 14.479532241821289,
+      "passed": true
+    },
+    {
+      "split": "group",
+      "variant": "wo-encoder-attention",
+      "parameters": 8178812,
+      "loss": 16.36598014831543,
+      "passed": true
+    },
+    {
+      "split": "group",
+      "variant": "wo-decoder-attention",
+      "parameters": 7784828,
+      "loss": 14.544672012329102,
+      "passed": true
+    },
+    {
+      "split": "group",
+      "variant": "wo-egnn",
+      "parameters": 4099532,
+      "loss": 14.632946968078613,
+      "passed": true
+    },
+    {
+      "split": "group",
+      "variant": "node-head",
+      "parameters": 7534325,
+      "loss": 12.973980903625488,
+      "passed": true
+    },
+    {
+      "split": "group",
+      "variant": "antigen-only",
+      "parameters": 3069665,
+      "loss": 14.448749542236328,
+      "passed": true
+    }
+  ],
+  "integration": {
+    "graph_preparation": true,
+    "one_epoch_training_ratio": true,
+    "one_epoch_training_group": true,
+    "validation_threshold_calibration": true,
+    "test_summary_export": true,
+    "prediction_and_contact_matrix_export": true
+  },
+  "sabdab_model_construction": true,
+  "scope": "Software validation using synthetic inputs; not a new biological benchmark."
+}

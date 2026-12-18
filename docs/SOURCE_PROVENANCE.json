@@ -1,0 +1,180 @@
+{
+  "prepared_on": "2026-12-17",
+  "source": "Authoritative research source snapshot",
+  "source_files": [
+    {
+      "file": "src/data/construct_res_graphs_tensor.py",
+      "original_sha256": "e626662158efb86051bff65d2110cd0453ecfae3118660ab65bc6edededf3d45",
+      "release_sha256": "c5963cc18f861efae4a317d60e9493358f3a2d2e1ea90ceb3389c1dbaa321f01",
+      "edited_for_release": true
+    },
+    {
+      "file": "src/data/data_splits.py",
+      "original_sha256": "9916698639a90280183b060518a3fbe761a79d04e10431937d036bfaa20f1a8d",
+      "release_sha256": "a1d26c6fdc5ad9b1629d5b0085a89beee9f55dafa6a2c36c73baa6204353a777",
+      "edited_for_release": true
+    },
+    {
+      "file": "src/model/callbacks.py",
+      "original_sha256": "28d74c1a5b27a6db159eb5ccc912fb4db36e3ff7d7f12cb2b649d6cac48ec46d",
+      "release_sha256": "28d74c1a5b27a6db159eb5ccc912fb4db36e3ff7d7f12cb2b649d6cac48ec46d",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/decoder.py",
+      "original_sha256": "c87d171895809a3e32c7ed4b2a274d4dbd32ca1e6c295039a66ce2a9e64c0848",
+      "release_sha256": "c87d171895809a3e32c7ed4b2a274d4dbd32ca1e6c295039a66ce2a9e64c0848",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/encoder.py",
+      "original_sha256": "56540dacf0fae1e005aa109ef53b8ba6d995be4017ad6f0146a5d34714de6178",
+      "release_sha256": "56540dacf0fae1e005aa109ef53b8ba6d995be4017ad6f0146a5d34714de6178",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/encoder_gated.py",
+      "original_sha256": "7775cb95f55bb5a00d978e2af0afb44fad318f3d8b48a9d0e4b8601bf4b89a73",
+      "release_sha256": "7775cb95f55bb5a00d978e2af0afb44fad318f3d8b48a9d0e4b8601bf4b89a73",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/epiformer.py",
+      "original_sha256": "4bb16f862a7e54efbedcace6b738f40298ab9488ddbcc368c3f5f469948e986e",
+      "release_sha256": "4bb16f862a7e54efbedcace6b738f40298ab9488ddbcc368c3f5f469948e986e",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/epiformer_surface.py",
+      "original_sha256": "4206f0b1d8bcc1356c239ec6a48b3a58693e89de6bf2db8966583a5d279ff088",
+      "release_sha256": "4206f0b1d8bcc1356c239ec6a48b3a58693e89de6bf2db8966583a5d279ff088",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/epiformer_surfbind_features.py",
+      "original_sha256": "13955bbdc8ea13e28da51dc790d9d7f378428f88c0c331569c30c103ba719e76",
+      "release_sha256": "13955bbdc8ea13e28da51dc790d9d7f378428f88c0c331569c30c103ba719e76",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/epifuse_contact_consistency.py",
+      "original_sha256": "332e180bdb9c362e10e0c8dc0570c87a64d4748926c1c8fcd9dcbebc4ccaee40",
+      "release_sha256": "332e180bdb9c362e10e0c8dc0570c87a64d4748926c1c8fcd9dcbebc4ccaee40",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/epifuse_core_ablation.py",
+      "original_sha256": "392f640d7d4470bcd57225d6c0e82960b1efb749a93372959f4b72d2a290012c",
+      "release_sha256": "392f640d7d4470bcd57225d6c0e82960b1efb749a93372959f4b72d2a290012c",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/epifuse_major_ablation.py",
+      "original_sha256": "04dfd321e2a8c71a5d8f20dfeaa4d2e210071b132e1e9a1a89dec733c8f1766b",
+      "release_sha256": "04dfd321e2a8c71a5d8f20dfeaa4d2e210071b132e1e9a1a89dec733c8f1766b",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/epifuse_no_decoder_cross.py",
+      "original_sha256": "e0bde7bcfa80163159825b4322174b3a7d460f27a0831655fe911653bde0baa8",
+      "release_sha256": "e0bde7bcfa80163159825b4322174b3a7d460f27a0831655fe911653bde0baa8",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/epifuse_refined.py",
+      "original_sha256": "ad419df96cbf2409c4a3c6a0021e25efce46bed8dfab4b01ef5d3b570f7dd4d1",
+      "release_sha256": "ad419df96cbf2409c4a3c6a0021e25efce46bed8dfab4b01ef5d3b570f7dd4d1",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/epifuse_relation_routing.py",
+      "original_sha256": "fad0cfde08f552817ba19b17040c5ed5fbf8afaea3d841ce4a939b92c8e4742f",
+      "release_sha256": "fad0cfde08f552817ba19b17040c5ed5fbf8afaea3d841ce4a939b92c8e4742f",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/epifuse_surface_refiner.py",
+      "original_sha256": "369f8773b0113e1b90848e3775c5e838fc46bf4f78493115c311d1b9f00d271b",
+      "release_sha256": "369f8773b0113e1b90848e3775c5e838fc46bf4f78493115c311d1b9f00d271b",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/loss.py",
+      "original_sha256": "f4f6a5079c8a3cac4717c38f745d6eb6b77a0ee63ab2c59eb8389852cfa4bb4f",
+      "release_sha256": "f4f6a5079c8a3cac4717c38f745d6eb6b77a0ee63ab2c59eb8389852cfa4bb4f",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/metric.py",
+      "original_sha256": "ba190786e48893e54fe6dddbb1ae437d0f1e4f61f8656e3277e56ab2a651d288",
+      "release_sha256": "ba190786e48893e54fe6dddbb1ae437d0f1e4f61f8656e3277e56ab2a651d288",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/res_mp.py",
+      "original_sha256": "d73d3706f6c239b7711d7bd3c182a3cd1564659609bdb1344f92cad78cec2a48",
+      "release_sha256": "d73d3706f6c239b7711d7bd3c182a3cd1564659609bdb1344f92cad78cec2a48",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/res_mp_regnn.py",
+      "original_sha256": "60f0f2589d8456ee24ccb8500d191768cebd25d4eaba0bbbc2156c93cb435b3e",
+      "release_sha256": "60f0f2589d8456ee24ccb8500d191768cebd25d4eaba0bbbc2156c93cb435b3e",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/surface_patch.py",
+      "original_sha256": "7fa3659204415543428cbacc892a08646ddc5e6981daded9291ebf6fd5327ae6",
+      "release_sha256": "7fa3659204415543428cbacc892a08646ddc5e6981daded9291ebf6fd5327ae6",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/surfbind_feature_patch.py",
+      "original_sha256": "c348438cf2dd07b740c2b17dc805abe7fb1b36729b2d79a5d32a7d138aab3b84",
+      "release_sha256": "c348438cf2dd07b740c2b17dc805abe7fb1b36729b2d79a5d32a7d138aab3b84",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/model/vanilla_gnns.py",
+      "original_sha256": "8ec333b90dccf73275b266b1383fa7300f06d088e97045578ad4048d189c7d21",
+      "release_sha256": "8ec333b90dccf73275b266b1383fa7300f06d088e97045578ad4048d189c7d21",
+      "edited_for_release": false
+    },
+    {
+      "file": "src/trainer.py",
+      "original_sha256": "e2214cf8d74fbb39fa319df29cb71281c8de217cf50258fabbca2262a882298b",
+      "release_sha256": "74e8465e66fb16d32cf0f3c82faa301e227c134633765db9c7f650614e19f66b",
+      "edited_for_release": true
+    },
+    {
+      "file": "src/utils.py",
+      "original_sha256": "f220792a00eb45b1172e0eb23dcb076d384b32e58dd57bd53bd895d99eaccd5b",
+      "release_sha256": "f220792a00eb45b1172e0eb23dcb076d384b32e58dd57bd53bd895d99eaccd5b",
+      "edited_for_release": false
+    }
+  ],
+  "configurations": [
+    {
+      "file": "configs/ratio.json",
+      "source_sha256": "f25376629b05f3e379bb61dd5d50c118c958c76c199dd38949e92a4aaa8f783b",
+      "release_sha256": "830090f3c1892ed221bf22fcf7ae63f8422da03d8626c4621d7a68fb16fa82dd"
+    },
+    {
+      "file": "configs/group.json",
+      "source_sha256": "38fac96c4cd3432c658eb8e0130207af93c400a946409fc5bfb63f15c3baf3fa",
+      "release_sha256": "b5e7fefea4c297033f0ac3f6242dca561ee7df204b5577d6dc5fb0c05568f0ca"
+    },
+    {
+      "file": "configs/sabdab.json",
+      "source_sha256": "f6567c3cf2a2fbc4a6df504d6370807bb61e611c22907b2f15d7918d61daf9dc",
+      "release_sha256": "436846ef680e40371aaecbc83d906b7072bc2e1e3c7e7718968f7a27fe405dff"
+    }
+  ],
+  "notes": [
+    "Model files retain construction order and checkpoint state keys.",
+    "Factory is limited to the released model and documented controls.",
+    "The feature-builder class is retained; obsolete embedded command blocks are omitted.",
+    "The release rejects non-matching AsEP dataset sizes instead of silently randomizing the split.",
+    "Machine-specific paths, inactive visualization/tracking settings and debug output are removed."
+  ]
+}
